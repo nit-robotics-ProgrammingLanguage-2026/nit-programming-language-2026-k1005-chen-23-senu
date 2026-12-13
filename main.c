@@ -9,24 +9,27 @@ typedef struct {
 int main(void)
 {
     Item items[5];
-    int i;
-    for (i = 0; i < 5; i++)
-    {
-        scanf("%d %d %d", &items[i].id, &items[i].price, &items[i].qty);
+    Item *p = items;
+
+    // ポインタを1商品ずつ進めながら入力する。
+    for (; p < items + 5; p++) {
+        scanf("%d %d %d", &p->id, &p->price, &p->qty);
     }
 
+    // 先頭に戻り、最初の商品を最大金額の候補にする。
+    p = items;
     int total = 0;
-    int max_val = items[0].price * items[0].qty;
-    int max_id = items[0].id;
+    int max_val = p->price * p->qty;
+    int max_id = p->id;
 
-    for (i = 0; i < 5; i++)
-    {
-        int val = items[i].price * items[i].qty;
+    for (; p < items + 5; p++) {
+        int val = p->price * p->qty;
         total += val;
-        if (val > max_val)
-        {
+
+        // 同額なら先に入力された商品のIDを残す。
+        if (val > max_val) {
             max_val = val;
-            max_id = items[i].id;
+            max_id = p->id;
         }
     }
 
